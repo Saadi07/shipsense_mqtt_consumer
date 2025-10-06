@@ -1,0 +1,41 @@
+{
+  "name": "shipsense-mqtt-consumer",
+  "version": "1.0.0",
+  "description": "High-performance MQTT consumer for GPS tracking data with TimescaleDB storage",
+  "main": "mqtt-consumer.js",
+  "scripts": {
+    "local": "nodemon mqtt-consumer.js --env-name local.api",
+    "start": "node mqtt-consumer.js --env-name local.api",
+    "prod": "node mqtt-consumer.js --env-name mqtt.consumer",
+    "lint": "eslint ./",
+    "lint:fix": "eslint ./ --fix",
+    "test": "jest --coverage",
+    "check": "npm ci && npm run lint && npm run test"
+  },
+  "dependencies": {
+    "commander": "^14.0.0",
+    "dotenv": "^17.2.1",
+    "dotenv-expand": "^12.0.2",
+    "mqtt": "^5.0.5",
+    "paho-mqtt": "^1.1.0",
+    "pg": "^8.11.3",
+    "winston": "^3.10.0"
+  },
+  "devDependencies": {
+    "jest": "^29.7.0",
+    "nodemon": "^3.0.1"
+  },
+  "engines": {
+    "node": ">=14.0.0"
+  },
+  "keywords": [
+    "mqtt",
+    "gps",
+    "timescaledb",
+    "iot",
+    "real-time",
+    "nodejs"
+  ],
+  "author": "Your Name",
+  "license": "MIT"
+}

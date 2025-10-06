@@ -1,0 +1,40 @@
+on:
+  push:
+    branches:
+      - staging
+jobs:
+  deploy-staging:
+    runs-on: ubuntu-latest
+    steps:
+    - name: Checkout code
+      uses: actions/checkout@v3
+    
+    - name: copy file via ssh key
+      uses: appleboy/scp-action@v0.1.4
+      with:
+        host: "13.134.164.6"
+        username: "ubuntu"
+        port: 22
+        key: ${{ secrets.SHIPSENSE_PRIVATE_KEY }}
+        source: "./*"
+        target: "~/shipsense/mqtt_consumer/"
+    
+    - name: build and run container
+      uses: appleboy/ssh-action@master
+      with:
+        host: "13.134.164.6"
+        username: "ubuntu"
+        port: 22
+        key: ${{ secrets.SHIPSENSE_PRIVATE_KEY }}
+        script: |
+          cd shipsense/mqtt_consumer
+          docker system prune -f
+          docker stop shipsense_consumer
+          docker image rm $(docker images 'shipsense_consumer' -q) --force
+          docker buildx build --no-cache -t "shipsense_consumer:latest" .
+          cd ..
+          docker compose build --no-cache shipsense_consumer
+          # Start the service
+          docker compose up -d shipsense_consumer
+
+    
